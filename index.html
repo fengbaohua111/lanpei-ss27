@@ -64,7 +64,7 @@ function show(title,body){
 panel.onclick=e=>{if(e.target===panel&&e.clientX<panel.getBoundingClientRect().left)panel.close()}
 function shop(){panel.close();filterBy('全部');location.hash='shop';$('shop').scrollIntoView()}
 function menu(){show('兰佩',`<div class="menu" onclick="panel.close()">${document.querySelector('nav').innerHTML}</div><button class="btn wide" onclick="searchShop()">搜索商品</button>`)}
-function photo(i){let p=products[i];return '<span class="photo" role="img" aria-label="'+p.name+'"><span class="pic" style="--looks:url('+ASSET[p.group]+');background-size:500% 200%;background-position:'+(p.i%5*25)+'% '+(p.i<5?0:100)+'%"></span></span>}
+function photo(i){let p=products[i];return '<span class="photo" role="img" aria-label="'+p.name+'"><span class="pic" style="--looks:url('+ASSET[p.group]+');background-size:500% 200%;background-position:'+(p.i%5*25)+'% '+(p.i<5?0:100)+'%"></span></span>'}
 function heart(i){return '<button class="ico '+(likes.includes(i)?'saved':'')+'" aria-label="收藏" onclick="toggle('+i+')">♡</button>'}
 function cards(list){return list.map(p=>`<article class="card"><button class="product" onclick="detail(${p.i})">${photo(p.i)}<span class="name">${p.name}</span><span class="row"><span class="price">¥ ${p.price}</span><span class="tones" aria-label="可选颜色">${p.colors.map(c=>`<i title="${c}" style="background:${palette[c]}"></i>`).join('')}</span></span></button>${heart(p.i)}</article>`).join('')}
 function seriesBy(f){filter=f;filterBy(f)}function renderSeries(){let a=['全部',...new Set(products.map(p=>p.series))];$('series').innerHTML=a.map(t=>'<button class="'+(filter===t?'on':'')+'" data-f="'+t+'">'+t+'</button>').join('');document.querySelectorAll('#series button').forEach(b=>b.onclick=()=>seriesBy(b.dataset.f))}
